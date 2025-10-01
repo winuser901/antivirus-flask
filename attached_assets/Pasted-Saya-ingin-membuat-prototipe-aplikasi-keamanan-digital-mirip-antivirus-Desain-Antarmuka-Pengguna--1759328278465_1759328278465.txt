@@ -1,0 +1,70 @@
+Saya ingin membuat prototipe aplikasi keamanan digital (mirip antivirus)  Desain Antarmuka Pengguna (UI):
+   +------------------+
+|   User Interface |  ← Tampilan (Android, Windows, Web)
++------------------+
+         ↓
++------------------+
+| Application Layer|  ← Logika: tombol scan, notifikasi, pengaturan
++------------------+
+         ↓
++------------------+
+|   Core Engine    |  ← Deteksi virus, sandbox, heuristik
++------------------+
+         ↓
++------------------+
+|     Database     |  ← Daftar signature virus, daftar file aman
++------------------+
+
+Nama Proyek: IspyoShield
+
+Persyaratan Teknis:
+- Gunakan bahasa pemrograman **Python** (karena kompatibel dengan Replit).
+- Untuk antarmuka:
+  • Pilihan 1: Gunakan **Tkinter** (GUI desktop sederhana), ATAU
+  • Pilihan 2: Gunakan **Flask + HTML/CSS/JavaScript** (aplikasi web yang berjalan di browser Replit).
+- Jangan akses file sistem, kontak, kamera, atau data pribadi pengguna tanpa izin eksplisit.
+- Jika ingin menampilkan "pemindaian", cukup simulasi dengan timer (misal: tunggu 2–3 detik lalu tampilkan hasil palsu).
+
+Fitur yang Harus Ada (Model Freemium):
+1. **Versi Gratis**:
+   - Tombol "Scan Sekarang" → menampilkan animasi "Memindai..." selama 3 detik.
+   - Setelah selesai, tampilkan pesan:  
+     *"Pemindaian selesai! 0 ancaman ditemukan. (Ini adalah simulasi edukasi.)"*
+   - Teks disclaimer jelas di bagian bawah:  
+     *"Aplikasi ini hanya untuk pembelajaran. TIDAK mendeteksi virus sungguhan."*
+
+2. **Versi Premium (Simulasi)**:
+   - Tab atau halaman "Premium" yang menampilkan fitur seperti:
+     • Proteksi Real-Time (hanya teks, tidak berfungsi)
+     • Jadwal Pemindaian Otomatis
+     • Riwayat Karantina (daftar file palsu)
+   - Tombol "Aktifkan Lisensi" → jika diklik, tampilkan pesan:  
+     *"Lisensi premium aktif! Terima kasih telah mendukung pengembangan SafeShield Edu."*
+
+3. **Halaman Harga (Pricing)**:
+   - Tampilkan tabel sederhana:
+     • Gratis: Pemindaian manual
+     • Premium: Rp75.000/tahun atau Rp99.000/seumur hidup (simulasi harga)
+   - Tambahkan tombol "Beli Sekarang" (tidak perlu integrasi pembayaran — cukup tampilkan pesan: "Fitur pembelian akan tersedia di versi resmi.")
+
+4. **Etika & Keamanan**:
+   - Tidak meminta izin berbahaya.
+   - Tidak mengirim data pengguna ke server (kecuali opsional: integrasi VirusTotal API dengan persetujuan pengguna dan hanya untuk file yang dipilih).
+   - Semua kode harus transparan dan aman untuk dipublikasikan di GitHub.
+
+Keluaran yang Diharapkan:
+1. File utama aplikasi (`main.py` untuk Tkinter, atau `app.py` + folder `templates` untuk Flask)
+2. File `README.md` dalam Bahasa Indonesia yang menjelaskan:
+   - Ini adalah simulasi
+   - Fitur yang tersedia
+   - Peringatan etis
+3. (Opsional) File `landing.html` — halaman promosi sederhana dengan:
+   - Judul: "SafeShield Edu – Ringan, Aman, untuk Belajar"
+   - Daftar fitur
+   - Tabel harga
+   - Tombol "Coba Demo di Replit"
+
+Desain:
+- Tampilan bersih dan profesional
+- Gunakan warna biru, putih, atau tema gelap
+- Bisa pakai emoji (🛡️, ✅, ⚠️) jika gambar tidak didukung

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Premium - IspyoShield{% endblock %}
+
+{% block content %}
+<div class="container premium-container">
+    <div class="premium-header">
+        <h1>⭐ IspyoShield Premium</h1>
+        <p class="subtitle">Tingkatkan proteksi Anda dengan fitur premium</p>
+    </div>
+
+    <div class="premium-features">
+        <div class="premium-card">
+            <div class="card-icon">🔒</div>
+            <h3>Proteksi Real-Time</h3>
+            <p>Pemantauan sistem secara real-time untuk mendeteksi ancaman seketika (simulasi).</p>
+            <div class="feature-status locked">
+                <span class="lock-icon">🔒</span>
+                <span>Fitur Terkunci</span>
+            </div>
+        </div>
+
+        <div class="premium-card">
+            <div class="card-icon">📅</div>
+            <h3>Jadwal Pemindaian Otomatis</h3>
+            <p>Atur jadwal pemindaian harian, mingguan, atau bulanan secara otomatis (simulasi).</p>
+            <div class="feature-status locked">
+                <span class="lock-icon">🔒</span>
+                <span>Fitur Terkunci</span>
+            </div>
+        </div>
+
+        <div class="premium-card">
+            <div class="card-icon">📦</div>
+            <h3>Riwayat Karantina</h3>
+            <p>Lihat dan kelola file yang telah dikarantina dengan opsi restore (simulasi).</p>
+            <div class="feature-status locked">
+                <span class="lock-icon">🔒</span>
+                <span>Fitur Terkunci</span>
+            </div>
+        </div>
+
+        <div class="premium-card">
+            <div class="card-icon">📊</div>
+            <h3>Laporan Detail</h3>
+            <p>Dapatkan laporan keamanan lengkap dengan statistik dan grafik (simulasi).</p>
+            <div class="feature-status locked">
+                <span class="lock-icon">🔒</span>
+                <span>Fitur Terkunci</span>
+            </div>
+        </div>
+
+        <div class="premium-card">
+            <div class="card-icon">⚡</div>
+            <h3>Pemindaian Cepat</h3>
+            <p>Mode pemindaian super cepat untuk hasil instan (simulasi).</p>
+            <div class="feature-status locked">
+                <span class="lock-icon">🔒</span>
+                <span>Fitur Terkunci</span>
+            </div>
+        </div>
+
+        <div class="premium-card">
+            <div class="card-icon">🎯</div>
+            <h3>Pemindaian Kustom</h3>
+            <p>Pilih folder atau drive tertentu untuk dipindai (simulasi).</p>
+            <div class="feature-status locked">
+                <span class="lock-icon">🔒</span>
+                <span>Fitur Terkunci</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="activation-section">
+        <h2>Aktifkan Lisensi Premium</h2>
+        <p>Sudah memiliki kode lisensi? Masukkan di bawah ini untuk mengaktifkan fitur premium.</p>
+        <div class="activation-form">
+            <input type="text" id="licenseKey" placeholder="Masukkan kode lisensi..." class="license-input">
+            <button onclick="activateLicense()" class="btn btn-primary">Aktifkan Sekarang</button>
+        </div>
+        <p class="activation-note">Belum punya lisensi? <a href="/pricing">Lihat paket harga</a></p>
+    </div>
+
+    <div class="comparison-section">
+        <h2>Perbandingan Versi</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Fitur</th>
+                    <th>Gratis</th>
+                    <th>Premium</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pemindaian Manual</td>
+                    <td class="check">✅</td>
+                    <td class="check">✅</td>
+                </tr>
+                <tr>
+                    <td>Hapus Ancaman</td>
+                    <td class="check">✅</td>
+                    <td class="check">✅</td>
+                </tr>
+                <tr>
+                    <td>Proteksi Real-Time</td>
+                    <td class="cross">❌</td>
+                    <td class="check">✅</td>
+                </tr>
+                <tr>
+                    <td>Jadwal Otomatis</td>
+                    <td class="cross">❌</td>
+                    <td class="check">✅</td>
+                </tr>
+                <tr>
+                    <td>Riwayat Karantina</td>
+                    <td class="cross">❌</td>
+                    <td class="check">✅</td>
+                </tr>
+                <tr>
+                    <td>Laporan Detail</td>
+                    <td class="cross">❌</td>
+                    <td class="check">✅</td>
+                </tr>
+                <tr>
+                    <td>Dukungan Prioritas</td>
+                    <td class="cross">❌</td>
+                    <td class="check">✅</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/premium.js') }}"></script>
+{% endblock %}

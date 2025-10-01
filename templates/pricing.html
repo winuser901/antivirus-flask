@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Harga - IspyoShield{% endblock %}
+
+{% block content %}
+<div class="container pricing-container">
+    <div class="pricing-header">
+        <h1>Pilih Paket yang Tepat</h1>
+        <p class="subtitle">Semua paket dilengkapi dengan fitur edukasi keamanan digital</p>
+    </div>
+
+    <div class="pricing-grid">
+        <div class="pricing-card free">
+            <div class="card-badge">Gratis</div>
+            <h2 class="plan-name">Versi Gratis</h2>
+            <div class="price">
+                <span class="currency">Rp</span>
+                <span class="amount">0</span>
+                <span class="period">/selamanya</span>
+            </div>
+            <ul class="features-list">
+                <li>✅ Pemindaian Manual</li>
+                <li>✅ Deteksi Ancaman (simulasi)</li>
+                <li>✅ Hapus Ancaman</li>
+                <li>✅ Dashboard Interaktif</li>
+                <li>❌ Proteksi Real-Time</li>
+                <li>❌ Jadwal Otomatis</li>
+                <li>❌ Riwayat Karantina</li>
+                <li>❌ Laporan Detail</li>
+            </ul>
+            <a href="/dashboard" class="btn btn-secondary">Gunakan Gratis</a>
+        </div>
+
+        <div class="pricing-card annual popular">
+            <div class="card-badge popular-badge">Populer</div>
+            <h2 class="plan-name">Premium Tahunan</h2>
+            <div class="price">
+                <span class="currency">Rp</span>
+                <span class="amount">75.000</span>
+                <span class="period">/tahun</span>
+            </div>
+            <ul class="features-list">
+                <li>✅ Semua Fitur Gratis</li>
+                <li>✅ Proteksi Real-Time</li>
+                <li>✅ Jadwal Pemindaian Otomatis</li>
+                <li>✅ Riwayat Karantina</li>
+                <li>✅ Laporan Detail</li>
+                <li>✅ Pemindaian Cepat</li>
+                <li>✅ Pemindaian Kustom</li>
+                <li>✅ Dukungan Prioritas</li>
+            </ul>
+            <button onclick="purchasePlan('annual')" class="btn btn-primary">Beli Sekarang</button>
+            <p class="savings">Hemat Rp24.000 per tahun!</p>
+        </div>
+
+        <div class="pricing-card lifetime">
+            <div class="card-badge lifetime-badge">Best Value</div>
+            <h2 class="plan-name">Premium Seumur Hidup</h2>
+            <div class="price">
+                <span class="currency">Rp</span>
+                <span class="amount">99.000</span>
+                <span class="period">/seumur hidup</span>
+            </div>
+            <ul class="features-list">
+                <li>✅ Semua Fitur Premium</li>
+                <li>✅ Pembaruan Gratis Selamanya</li>
+                <li>✅ Fitur Baru Otomatis</li>
+                <li>✅ Dukungan Prioritas</li>
+                <li>✅ Akses Beta Testing</li>
+                <li>✅ Tidak Ada Biaya Bulanan</li>
+                <li>✅ Lisensi Personal</li>
+                <li>✅ Garansi Uang Kembali</li>
+            </ul>
+            <button onclick="purchasePlan('lifetime')" class="btn btn-primary">Beli Sekarang</button>
+            <p class="savings">Bayar sekali, gunakan selamanya!</p>
+        </div>
+    </div>
+
+    <div class="faq-section">
+        <h2>Pertanyaan Umum</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h3>❓ Apakah ini aplikasi antivirus sungguhan?</h3>
+                <p>Tidak. IspyoShield adalah aplikasi edukasi untuk mempelajari cara kerja software keamanan. 
+                   Semua ancaman dan fitur adalah simulasi untuk tujuan pembelajaran.</p>
+            </div>
+            <div class="faq-item">
+                <h3>💳 Bagaimana cara pembayaran?</h3>
+                <p>Saat ini fitur pembelian masih dalam pengembangan. Tombol "Beli Sekarang" hanya menampilkan 
+                   pesan konfirmasi untuk demo. Fitur pembayaran akan tersedia di versi resmi.</p>
+            </div>
+            <div class="faq-item">
+                <h3>🔒 Apakah data saya aman?</h3>
+                <p>Ya! Aplikasi ini tidak mengakses file sistem, kontak, atau data pribadi Anda. 
+                   Semua yang ditampilkan adalah simulasi dan tidak ada data yang dikirim ke server.</p>
+            </div>
+            <div class="faq-item">
+                <h3>⭐ Apa bedanya Premium dengan Gratis?</h3>
+                <p>Versi Premium memberikan akses ke fitur tambahan seperti proteksi real-time, jadwal otomatis, 
+                   dan riwayat karantina (semua simulasi). Versi Gratis tetap berfungsi penuh untuk pembelajaran dasar.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Mulai Belajar Keamanan Digital Hari Ini!</h2>
+        <p>Pilih paket yang sesuai dengan kebutuhan pembelajaran Anda</p>
+        <a href="/dashboard" class="btn btn-primary btn-large">Coba Versi Gratis</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pricing.js') }}"></script>
+{% endblock %}

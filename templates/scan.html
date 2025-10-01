@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Scan Sistem - IspyoShield{% endblock %}
+
+{% block content %}
+<div class="container scan-container">
+    <div class="scan-header">
+        <h1>Pemindaian Sistem</h1>
+        <p class="subtitle">Simulasi pemindaian keamanan lengkap</p>
+    </div>
+
+    <div class="scan-card" id="scanCard">
+        <div class="scan-status" id="scanStatus">
+            <div class="scan-icon">🛡️</div>
+            <h2>Siap Memindai</h2>
+            <p>Klik tombol di bawah untuk memulai pemindaian sistem (simulasi)</p>
+            <button onclick="startScan()" class="btn btn-primary btn-large" id="scanButton">
+                🔍 Mulai Pemindaian
+            </button>
+        </div>
+
+        <div class="scan-progress" id="scanProgress" style="display: none;">
+            <div class="scanning-icon">
+                <span class="spinner">⚙️</span>
+            </div>
+            <h2>Memindai Sistem...</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="scan-detail" id="scanDetail">Memulai pemindaian...</p>
+            <div class="scan-stats">
+                <div class="stat">
+                    <span class="stat-label">File Dipindai:</span>
+                    <span class="stat-value" id="filesScanned">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Ancaman:</span>
+                    <span class="stat-value" id="threatsFound">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scan-results" id="scanResults" style="display: none;">
+            <div class="results-icon" id="resultsIcon">⚠️</div>
+            <h2 id="resultsTitle">Pemindaian Selesai!</h2>
+            <p id="resultsMessage">Ditemukan beberapa ancaman di sistem Anda.</p>
+            <div class="results-actions">
+                <a href="/dashboard" class="btn btn-primary">Lihat Detail</a>
+                <button onclick="resetScan()" class="btn btn-secondary">Pindai Ulang</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="scan-info">
+        <h3>ℹ️ Informasi Pemindaian</h3>
+        <ul>
+            <li>Pemindaian akan memeriksa sistem, registry, dan memori (simulasi)</li>
+            <li>Proses biasanya memakan waktu 10-15 detik</li>
+            <li>Semua ancaman yang ditemukan adalah simulasi untuk tujuan edukasi</li>
+            <li>Tidak ada file sungguhan yang diakses atau dimodifikasi</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+{% endblock %}

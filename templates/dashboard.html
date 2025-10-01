@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - IspyoShield{% endblock %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="dashboard-header">
+        <h1>Dashboard Keamanan</h1>
+        <p class="subtitle">Versi Gratis</p>
+    </div>
+
+    <div class="status-card" id="statusCard">
+        {% if threats %}
+        <div class="status-icon warning">⚠️</div>
+        <h2 class="status-title warning-text">Ancaman Terdeteksi!</h2>
+        <p class="status-description">{{ threats|length }} ancaman ditemukan di sistem Anda (simulasi).</p>
+        {% else %}
+        <div class="status-icon safe">✅</div>
+        <h2 class="status-title safe-text">Sistem Aman</h2>
+        <p class="status-description">Tidak ada ancaman terdeteksi (simulasi).</p>
+        {% endif %}
+    </div>
+
+    <div class="action-buttons">
+        <a href="/scan" class="btn btn-primary btn-large">
+            🔍 Scan Sistem Sekarang
+        </a>
+    </div>
+
+    {% if threats %}
+    <div class="threats-section">
+        <div class="threats-header">
+            <h2>Ancaman Terdeteksi</h2>
+            <button onclick="removeAllThreats()" class="btn btn-danger">Hapus Semua</button>
+        </div>
+        
+        <div class="threats-list" id="threatsList">
+            {% for threat in threats %}
+            <div class="threat-card" id="threat-{{ threat.id }}" data-severity="{{ threat.severity.lower() }}">
+                <div class="threat-icon">{{ threat.icon }}</div>
+                <div class="threat-info">
+                    <h3 class="threat-name">{{ threat.name }}</h3>
+                    <p class="threat-location">📁 {{ threat.location }}</p>
+                    <div class="threat-meta">
+                        <span class="threat-type">{{ threat.type }}</span>
+                        <span class="threat-severity severity-{{ threat.severity.lower() }}">{{ threat.severity }}</span>
+                    </div>
+                </div>
+                <button onclick="removeThreat({{ threat.id }})" class="btn btn-remove">
+                    🗑️ Hapus
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="upgrade-banner">
+        <div class="upgrade-content">
+            <h3>🌟 Tingkatkan ke Premium</h3>
+            <p>Dapatkan proteksi real-time, jadwal pemindaian otomatis, dan fitur lainnya!</p>
+            <a href="/pricing" class="btn btn-upgrade">Lihat Paket</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
